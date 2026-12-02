@@ -1,6 +1,6 @@
 # Rakesh Kumar Tripathi
 
-> AGM – Product at Redcliffe Labs, India. 16+ years building AI-powered products across HealthTech, vision care and E-Commerce, HR Tech and EdTech. Website: https://thetripathi.com/
+> AGM – Product at Redcliffe Labs, India. 16+ years building AI-powered products across HealthTech, vision care and E-Commerce, HR Tech and EdTech. Hands-on Forward Deployed Engineer since Aug 2026. Website: https://thetripathi.com/
 
 Also known as: Rakesh Tripathi, RKT, thetripathi.
 
@@ -8,10 +8,12 @@ Also known as: Rakesh Tripathi, RKT, thetripathi.
 
 - AGM – Product, Redcliffe Labs (diagnostics, HealthTech), Noida, India. Promoted from Senior Product Manager in April 2026.
 - Leads a team of 6 product managers across a portfolio of 35–40 products. Reports to the CEO and CMO.
+- Forward Deployed Engineer (FDE), AI & Growth, alongside AGM – Product since Aug 2026: takes ideas from strategy to production himself, using Claude Code and Python (AI-assisted development).
 
 ## Career
 
 - 2026 – now: AGM – Product, Redcliffe Labs
+- Aug 2026 – now: Forward Deployed Engineer (FDE), AI & Growth, Redcliffe Labs (alongside AGM – Product)
 - 2024 – 2026: Senior Product Manager, Redcliffe Labs
 - 2021 – 2024: Product Manager, Lenskart
 - 2014 – 2021: Senior Product Manager, Youth4work
@@ -25,9 +27,15 @@ Also known as: Rakesh Tripathi, RKT, thetripathi.
 - [Youth4work: assessments and EdTech](https://thetripathi.com/work/youth4work/): an online assessment platform for 300+ corporate clients (10,000+ candidates a month), candidate matching and ranking, ATS/HRMS integrations, an EdTech platform for 500+ educators.
 - [JAGbros Consultants: where it began](https://thetripathi.com/work/jagbros/): product design, user flows and visual hierarchy for client products.
 
+## Hands-on work (FDE, Aug 2026 – now)
+
+- Health AI assistant: moved from OpenAI's API to a self-hosted Llama model inside Redcliffe's systems. External AI spend from INR 3 lakh+ a month to zero, patient data kept in-house, responses under 6 seconds. In progress: making it actionable (test and package search, booking, rescheduling, cancellation, phlebotomist tracking, report status, TAT updates).
+- Marketing landing pages: built and launched end to end with analytics event tracking; 3,000+ visitors into 800+ leads and 80+ bookings.
+- Booking Confirmation & Verification (BCV) page: DPDP-compliant post-booking page with lead-number verification; sends the customer's Google location to the phlebotomist app; travel and direction time from 15-20 minutes to under 8, and no follow-up calls.
+
 ## Skills
 
-Product strategy and roadmaps; PRDs, epics and user stories; Agile / Scrum; metrics and KPIs; AI products; SQL, Google Analytics, Power BI; APIs and system integrations; telephony (Exotel, Ozonetel); payments (Razorpay, PayU); ATS / HRMS integrations; chatbot and ticketing flows; UI/UX (Figma, Adobe XD); leading product teams.
+AI & LLM products; self-hosted LLM (Llama); Claude Code & Python; hands-on prototyping; Forward Deployed Engineering; DPDP-compliant design; product strategy and roadmaps; PRDs, epics and user stories; Agile / Scrum; metrics and KPIs; AI products; SQL, Google Analytics, Power BI; APIs and system integrations; telephony (Exotel, Ozonetel); payments (Razorpay, PayU); ATS / HRMS integrations; chatbot and ticketing flows; UI/UX (Figma, Adobe XD); leading product teams.
 
 ## Education
 
