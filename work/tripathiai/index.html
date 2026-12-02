@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<script>(function(){var d=document.documentElement,t='linen',s='m';try{if(!/(^|\.)thetripathi\.com$/.test(location.hostname)){var m=location.search.match(/[?&]theme=([a-z]+)/);t=(m&&m[1])||localStorage.getItem('rkt-theme')||t;}s=localStorage.getItem('rkt-text')||s;}catch(e){}d.setAttribute('data-theme',t);d.setAttribute('data-text',s);})();</script>
+<title>Building a Private, Offline AI Assistant – TripathiAI | Rakesh Kumar Tripathi</title>
+<meta name="description" content="How I built TripathiAI, a private AI assistant that runs fully on my Mac with open-weight models: no cloud, no per-token cost, measured every night. A product manager's view.">
+<link rel="canonical" href="https://thetripathi.com/work/tripathiai/">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#EDEAE3">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://thetripathi.com/work/tripathiai/">
+<meta property="og:site_name" content="Rakesh Kumar Tripathi">
+<meta property="og:title" content="Building a Private, Offline AI Assistant – TripathiAI | Rakesh Kumar Tripathi">
+<meta property="og:description" content="How I built TripathiAI, a private AI assistant that runs fully on my Mac with open-weight models: no cloud, no per-token cost, measured every night. A product manager's view.">
+<meta property="og:image" content="https://thetripathi.com/assets/img/tripathiai/blueprint-flow-lg.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="890">
+<meta property="og:image:alt" content="TripathiAI blueprint: the system as a flow of stages, from bringing a model in to answering a question.">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Building a Private, Offline AI Assistant – TripathiAI | Rakesh Kumar Tripathi">
+<meta name="twitter:description" content="How I built TripathiAI, a private AI assistant that runs fully on my Mac with open-weight models: no cloud, no per-token cost, measured every night. A product manager's view.">
+<meta name="twitter:image:alt" content="TripathiAI blueprint: the system as a flow of stages, from bringing a model in to answering a question.">
+<meta name="twitter:image" content="https://thetripathi.com/assets/img/tripathiai/blueprint-flow-lg.jpg">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BlogPosting",
+   "headline": "Building a Private, Offline AI Assistant: TripathiAI",
+   "description": "How I built TripathiAI, a private AI assistant that runs fully on my Mac with open-weight models: no cloud, no per-token cost, measured every night. A product manager's view.",
+   "url": "https://thetripathi.com/work/tripathiai/",
+   "mainEntityOfPage": "https://thetripathi.com/work/tripathiai/",
+   "image": "https://thetripathi.com/assets/img/tripathiai/blueprint-flow-lg.jpg",
+   "datePublished": "2026-12-02",
+   "dateModified": "2026-12-02",
+   "author": {
+    "@type": "Person",
+    "@id": "https://thetripathi.com/#person",
+    "name": "Rakesh Kumar Tripathi",
+    "url": "https://thetripathi.com/"
+   },
+   "publisher": {
+    "@id": "https://thetripathi.com/#person"
+   },
+   "inLanguage": "en-IN",
+   "timeRequired": "PT4M",
+   "keywords": "private AI assistant, offline LLM, on-device AI, local LLM on Mac, retrieval-augmented generation, LLM evaluation, AI observability, data privacy, AI product manager, forward deployed engineer"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://thetripathi.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Work",
+     "item": "https://thetripathi.com/work/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "TripathiAI",
+     "item": "https://thetripathi.com/work/tripathiai/"
+    }
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://thetripathi.com/#person",
+   "name": "Rakesh Kumar Tripathi",
+   "url": "https://thetripathi.com/",
+   "sameAs": [
+    "https://www.linkedin.com/in/thetripathi-rakesh/"
+   ]
+  }
+ ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css?v=3">
+<!-- Microsoft Clarity -->
+<script>
+  (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+  t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+  y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+  })(window,document,"clarity","script","w1kzer3l8j");
+</script>
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7L1ZDXTQH7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-7L1ZDXTQH7', { site_version: 'v2' });
+</script>
+<style>
+/* TripathiAI page only. Uses the site's colour tokens, so every theme and text size works. */
+.metrics.m5{grid-template-columns:repeat(5,1fr)}
+@media (max-width:1024px){.metrics.m5{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:680px){.metrics.m5{grid-template-columns:repeat(2,1fr)}}
+.tai-mode{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line-strong);margin:6px 0 18px}
+.tai-mode button{min-height:44px;padding:8px 18px;background:none;border:0;border-right:1px solid var(--line-strong);color:var(--ink);font:500 1rem 'Roboto',sans-serif;cursor:pointer}
+.tai-mode button:last-child{border-right:0}
+.tai-mode button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+.tai-mode-l{display:block;font-size:.875rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+.tai-stages{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line)}
+.tai-stage{min-height:76px;padding:14px 14px 12px;background:var(--surface);border:0;border-right:1px solid var(--line);color:var(--ink);text-align:left;cursor:pointer;font:500 1.125rem/1.2 'Fraunces',Georgia,serif}
+.tai-stage:last-child{border-right:0}
+.tai-stage span{display:block;font:400 .875rem 'Roboto',sans-serif;color:var(--muted);margin-bottom:6px;letter-spacing:.08em}
+.tai-stage[aria-selected="true"]{background:var(--deep);color:var(--on-deep)}
+.tai-stage[aria-selected="true"] span{color:var(--on-deep-muted)}
+.tai-panel{border:1px solid var(--line);border-top:0;padding:22px 24px;background:var(--surface)}
+.tai-panel h3{font:500 1.35rem/1.2 'Fraunces',Georgia,serif;margin-bottom:8px}
+.tai-panel p{margin:0!important}
+.tai-panel + .tai-panel{border-top:1px solid var(--line)}
+.tai-fig{margin:28px 0 0}
+.tai-zoom{display:block;width:100%;padding:0;border:1px solid var(--line);background:var(--surface);cursor:zoom-in;position:relative}
+.tai-zoom img{display:block;width:100%;height:auto}
+.tai-zoom::after{content:'Enlarge';position:absolute;right:10px;bottom:10px;padding:4px 10px;background:var(--deep);color:var(--on-deep);font:500 .875rem 'Roboto',sans-serif}
+.tai-fig figcaption{font-size:1rem;line-height:1.5;color:var(--muted);margin-top:10px}
+.tai-gallery{display:grid;grid-template-columns:1fr;gap:8px}
+.tai-road{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:8px 0 20px}
+.tai-road div{background:var(--surface);border:1px solid var(--line);padding:22px 22px 20px}
+.tai-road b{display:block;font:500 2.4rem/1 'Fraunces',Georgia,serif;letter-spacing:-.02em}
+.tai-road small{display:block;font-size:.875rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:6px 0 10px}
+.tai-road p{font-size:1.0625rem!important;line-height:1.55!important;margin:0!important}
+.tai-lb{position:fixed;inset:0;z-index:999998;background:rgba(0,0,0,.82);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:56px 16px 16px}
+.tai-lb[hidden]{display:none}
+.tai-lb img{max-width:100%;max-height:calc(100svh - 150px);width:auto;height:auto;background:#fff}
+.tai-lb p{color:#fff;font-size:1rem;margin-top:12px;max-width:900px;text-align:center}
+.tai-lb button{position:absolute;top:12px;right:12px;min-height:44px;padding:8px 18px;background:#fff;color:#111;border:0;font:500 1rem 'Roboto',sans-serif;cursor:pointer}
+@media (max-width:680px){.tai-stages{grid-template-columns:1fr 1fr}.tai-stage:nth-child(2){border-right:0}.tai-stage:nth-child(-n+2){border-bottom:1px solid var(--line)}.tai-road{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="/" aria-label="Rakesh Kumar Tripathi, home">R<span>K</span>T.</a>
+  <nav aria-label="Main"><ul class="nav-links"><li><a href="/work/" data-nav="Work" aria-current="page">Work</a></li><li><a href="/#projects" data-nav="Projects">Projects</a></li><li><a href="/about/" data-nav="About">About</a></li><li><a href="#contact" data-nav="Contact">Contact</a></li></ul></nav>
+  <div class="nav-right">
+    <button type="button" class="disp-btn" id="disp-btn" aria-label="Display settings" aria-haspopup="dialog" aria-expanded="false" aria-controls="disp"><i aria-hidden="true"></i><span>Display</span></button>
+    <button type="button" class="cv-link" data-open="cv">Download CV &#8599;</button>
+    <button type="button" class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
+  </div>
+</div></header>
+<div class="disp" id="disp" role="dialog" aria-label="Display settings"><p class="dh">Colour theme</p><button type="button" class="topt" data-theme-pick="linen" aria-pressed="false" onclick="pickTheme('linen')"><span class="sw" aria-hidden="true" style="background:linear-gradient(90deg,#EDEAE3 0 25%,#D7D1C6 25% 50%,#8A937F 50% 75%,#3F4244 75%)"></span>Linen<em>recommended</em></button><button type="button" class="topt" data-theme-pick="ocean" aria-pressed="false" onclick="pickTheme('ocean')"><span class="sw" aria-hidden="true" style="background:linear-gradient(90deg,#D9D9D8 0 25%,#B1BBC8 25% 50%,#7C94B8 50% 75%,#2A4D88 75%)"></span>Ocean</button><button type="button" class="topt" data-theme-pick="cloud" aria-pressed="false" onclick="pickTheme('cloud')"><span class="sw" aria-hidden="true" style="background:linear-gradient(90deg,#E7E8E4 0 25%,#D3DFF2 25% 50%,#93A4C1 50% 75%,#18202B 75%)"></span>Cloud</button><button type="button" class="topt" data-theme-pick="holst" aria-pressed="false" onclick="pickTheme('holst')"><span class="sw" aria-hidden="true" style="background:linear-gradient(90deg,#F7F3EA 0 25%,#BDC9B8 25% 50%,#6D8C73 50% 75%,#314C3B 75%)"></span>Holst</button><button type="button" class="topt" data-theme-pick="classic" aria-pressed="false" onclick="pickTheme('classic')"><span class="sw" aria-hidden="true" style="background:linear-gradient(90deg,#F4F6FC 0 25%,#C9A84C 25% 50%,#1B3A8C 50% 75%,#0D1F4E 75%)"></span>Classic<em>old site</em></button><p class="dh">Text size</p><div class="seg" role="group" aria-label="Text size"><button type="button" class="a1" data-text-pick="m" aria-pressed="true" onclick="pickText('m')" aria-label="Standard text">A</button><button type="button" class="a2" data-text-pick="l" aria-pressed="false" onclick="pickText('l')" aria-label="Large text">A</button><button type="button" class="a3" data-text-pick="xl" aria-pressed="false" onclick="pickText('xl')" aria-label="Extra large text">A</button></div></div>
+<div class="mnav" id="mnav"><a href="/work/" data-nav="Work (mobile)">Work</a><a href="/#projects" data-nav="Projects (mobile)">Projects</a><a href="/about/" data-nav="About (mobile)">About</a><a href="#contact" data-nav="Contact (mobile)">Contact</a><button type="button" class="cv-link" data-open="cv">Download CV &#8599;</button></div>
+<div class="progress" aria-hidden="true"><span id="progress"></span></div>
+<main id="main">
+<section class="case-hero fold"><div class="wrap pad">
+  <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/work/">Work</a> / TripathiAI</nav>
+  <div class="case-head">
+    <div class="eyebrow">Own build &middot; AI / LLM</div>
+    <h1>My own AI, on my own Mac.</h1>
+    <p class="case-sub">A private, offline AI assistant that works on my documents, built and run like a product.</p>
+  </div>
+  <dl class="facts"><div><dt>Type</dt><dd>Own build (personal R&amp;D)</dd></div><div><dt>Role</dt><dd>Product owner and builder</dd></div><div><dt>Runs on</dt><dd>Open-weight models on Apple Silicon</dd></div><div><dt>Status</dt><dd>In daily use, checked every night</dd></div><div><dt>Read</dt><dd>4 min</dd></div></dl>
+</div>
+<div class="wrap"><div class="metrics m5">
+  <div class="metric"><b>₹0</b><span>per question</span></div>
+  <div class="metric"><b data-count="0">0</b><span>bytes leave the Mac by default</span></div>
+  <div class="metric"><b>1.7 s</b><span>to answer a greeting</span></div>
+  <div class="metric"><b>5,400+</b><span>documents searchable by meaning</span></div>
+  <div class="metric"><b data-count="2">2</b><span>nightly jobs that test and check it</span></div>
+</div></div></section>
+<section class="case-body" aria-label="Case study"><div class="wrap pad">
+  <aside class="toc" aria-label="On this page"><details open><summary>On this page</summary><ol><li><a href="#why-i-built-it"><span>01</span>Why I built it</a></li><li><a href="#what-it-is"><span>02</span>What it is</a></li><li><a href="#how-it-works"><span>03</span>How it works: the PM view</a></li><li><a href="#built-to-be-trusted"><span>04</span>Built to be trusted</a></li><li><a href="#how-it-learns"><span>05</span>How it learns (and what&rsquo;s next)</a></li><li><a href="#what-i-see"><span>06</span>What I see on my screen</a></li><li><a href="#what-i-learned"><span>07</span>What I learned</a></li><li><a href="#next-30-60-90"><span>08</span>Next 30 / 60 / 90 days</a></li></ol></details></aside>
+  <article class="story">
+<section class="chapter" id="why-i-built-it" aria-labelledby="why-i-built-it-h"><div class="ch-num" aria-hidden="true">01</div><h2 id="why-i-built-it-h">Why I built it</h2><p>Every AI tool I used wanted my data in someone else&rsquo;s cloud, charged by the word, and could change overnight. For someone who works on health products, privacy and independence aren&rsquo;t features. They are the requirement.</p><p>So I asked a product question: how far can one PM get with open models, a laptop, and good product thinking? TripathiAI is my answer, and I use it every day.</p></section>
+<section class="chapter" id="what-it-is" aria-labelledby="what-it-is-h"><div class="ch-num" aria-hidden="true">02</div><h2 id="what-it-is-h">What it is</h2><ul><li>A chat and an agent: it answers, writes, and works through multi-step tasks.</li><li>It reads my own documents and shows where an answer came from.</li><li>It asks before it changes anything, and refuses risky actions outright.</li><li>It works with Wi-Fi off. Cloud models are an optional extra, off by default.</li></ul></section>
+<section class="chapter" id="how-it-works" aria-labelledby="how-it-works-h"><div class="ch-num" aria-hidden="true">03</div><h2 id="how-it-works-h">How it works: the PM view</h2><span class="tai-mode-l" id="tai-mode-l">Read it as</span><div class="tai-mode" role="group" aria-labelledby="tai-mode-l"><button type="button" data-mode="recruiter" aria-pressed="false">Recruiter</button><button type="button" data-mode="pm" aria-pressed="true">PM</button><button type="button" data-mode="engineer" aria-pressed="false">Engineer</button></div><div class="tai-stages" role="tablist" aria-label="The four stages"><button type="button" class="tai-stage" role="tab" id="tai-t-bring" aria-controls="tai-p-bring" aria-selected="true" tabindex="0"><span>01</span>Bring in</button><button type="button" class="tai-stage" role="tab" id="tai-t-know" aria-controls="tai-p-know" aria-selected="false" tabindex="-1"><span>02</span>Know</button><button type="button" class="tai-stage" role="tab" id="tai-t-answer" aria-controls="tai-p-answer" aria-selected="false" tabindex="-1"><span>03</span>Answer</button><button type="button" class="tai-stage" role="tab" id="tai-t-learn" aria-controls="tai-p-learn" aria-selected="false" tabindex="-1"><span>04</span>Learn</button></div><div class="tai-panel" role="tabpanel" id="tai-p-bring" aria-labelledby="tai-t-bring" tabindex="0"><h3>Bring in</h3><p data-recruiter="New models and tools are added on purpose, and nothing leaves the Mac." data-pm="New models and tools come in one way only, on purpose, checked, then tested offline. Nothing goes out." data-engineer="Checksum and licence checks, an offline test before first use, and an incoming-only path.">New models and tools come in one way only, on purpose, checked, then tested offline. Nothing goes out.</p></div><div class="tai-panel" role="tabpanel" id="tai-p-know" aria-labelledby="tai-t-know" tabindex="0"><h3>Know</h3><p data-recruiter="It finds things in my own documents, even when I use different words." data-pm="My documents are indexed twice: by words and by meaning, so &ldquo;price&rdquo; also finds &ldquo;MRP&rdquo;." data-engineer="Full-text search plus embeddings, with the two result lists merged by rank.">My documents are indexed twice: by words and by meaning, so &ldquo;price&rdquo; also finds &ldquo;MRP&rdquo;.</p></div><div class="tai-panel" role="tabpanel" id="tai-p-answer" aria-labelledby="tai-t-answer" tabindex="0"><h3>Answer</h3><p data-recruiter="Simple questions get quick answers; bigger tasks get the full set of tools." data-pm="Each question gets only the context it needs. A greeting takes a short path; real work gets the full desk and tools." data-engineer="Retrieval-augmented generation, with a short path for simple asks and a tool loop with approvals.">Each question gets only the context it needs. A greeting takes a short path; real work gets the full desk and tools.</p></div><div class="tai-panel" role="tabpanel" id="tai-p-learn" aria-labelledby="tai-t-learn" tabindex="0"><h3>Learn</h3><p data-recruiter="It is tested every night, and it changes only when I say yes." data-pm="Every night it is measured, problems are proposed as fixes, and I approve what changes." data-engineer="Nightly evaluation and human ratings; fine-tuning gated by a fixed test set.">Every night it is measured, problems are proposed as fixes, and I approve what changes.</p></div><figure class="tai-fig"><button type="button" class="tai-zoom" data-full="/assets/img/tripathiai/blueprint-flow-lg.jpg" data-cap="The whole system on one map: 12 stages, from bringing a model in to using it anywhere." aria-label="Enlarge: The whole system on one map: 12 stages, from bringing a model in to using it anywhere."><img src="/assets/img/tripathiai/blueprint-flow-sm.jpg" srcset="/assets/img/tripathiai/blueprint-flow-sm.jpg 800w, /assets/img/tripathiai/blueprint-flow-lg.jpg 1600w" sizes="(max-width:820px) 100vw, 780px" width="1600" height="890" alt="The TripathiAI blueprint as a flow: stages for bringing things in, knowledge on the Mac and asking a question, each step marked Have, Partial or Missing." fetchpriority="low"></button><figcaption>The whole system on one map: 12 stages, from bringing a model in to using it anywhere.</figcaption></figure></section>
+<section class="chapter" id="built-to-be-trusted" aria-labelledby="built-to-be-trusted-h"><div class="ch-num" aria-hidden="true">04</div><h2 id="built-to-be-trusted-h">Built to be trusted</h2><ul><li><strong>One-way airlock:</strong> things come in, nothing leaves.</li><li><strong>No telemetry,</strong> and private material never goes to a cloud model.</li><li><strong>Approvals before change;</strong> a refused list for risky actions.</li><li><strong>Keys in the macOS Keychain only.</strong></li><li><strong>A live leak watch:</strong> if anything of TripathiAI talks to the internet unexpectedly, it turns red and is logged.</li></ul></section>
+<section class="chapter" id="how-it-learns" aria-labelledby="how-it-learns-h"><div class="ch-num" aria-hidden="true">05</div><h2 id="how-it-learns-h">How it learns (and what&rsquo;s next)</h2><p>Today it learns from three things: my ratings, my one-line corrections, and a nightly test where it answers the same questions I asked a top cloud model, side by side. A health check each night proposes fixes, and nothing changes without my yes.</p><p>Next is fine-tuning: a small add-on trained only on answers I approved. It ships only if it scores better on a fixed exam.</p></section>
+<section class="chapter" id="what-i-see" aria-labelledby="what-i-see-h"><div class="ch-num" aria-hidden="true">06</div><h2 id="what-i-see-h">What I see on my screen</h2><div class="tai-gallery"><figure class="tai-fig"><button type="button" class="tai-zoom" data-full="/assets/img/tripathiai/control-now-lg.jpg" data-cap="Every question placed on its stage, live." aria-label="Enlarge: Every question placed on its stage, live."><img src="/assets/img/tripathiai/control-now-sm.jpg" srcset="/assets/img/tripathiai/control-now-sm.jpg 800w, /assets/img/tripathiai/control-now-lg.jpg 1600w" sizes="(max-width:820px) 100vw, 780px" width="1600" height="153" alt="The live control room: the 12 stages of the blueprint as a row of labels, with the stage now in use highlighted." loading="lazy" decoding="async"></button><figcaption>Every question placed on its stage, live.</figcaption></figure><figure class="tai-fig"><button type="button" class="tai-zoom" data-full="/assets/img/tripathiai/control-machine-lg.jpg" data-cap="The real constraint: 16 GB of shared memory." aria-label="Enlarge: The real constraint: 16 GB of shared memory."><img src="/assets/img/tripathiai/control-machine-sm.jpg" srcset="/assets/img/tripathiai/control-machine-sm.jpg 800w, /assets/img/tripathiai/control-machine-lg.jpg 1354w" sizes="(max-width:820px) 100vw, 780px" width="1354" height="862" alt="This Mac: chip, CPU, memory, memory pressure, swap, GPU and disk, read every 3 seconds." loading="lazy" decoding="async"></button><figcaption>The real constraint: 16 GB of shared memory.</figcaption></figure><figure class="tai-fig"><button type="button" class="tai-zoom" data-full="/assets/img/tripathiai/control-models-lg.jpg" data-cap="Which model does what: open weights, 4-bit, fully on device." aria-label="Enlarge: Which model does what: open weights, 4-bit, fully on device."><img src="/assets/img/tripathiai/control-models-sm.jpg" srcset="/assets/img/tripathiai/control-models-sm.jpg 800w, /assets/img/tripathiai/control-models-lg.jpg 1270w" sizes="(max-width:820px) 100vw, 780px" width="1270" height="635" alt="Table of the open-weight models installed on the Mac, with architecture, parameters, layers, context window, precision and size." loading="lazy" decoding="async"></button><figcaption>Which model does what: open weights, 4-bit, fully on device.</figcaption></figure></div></section>
+<section class="chapter" id="what-i-learned" aria-labelledby="what-i-learned-h"><div class="ch-num" aria-hidden="true">07</div><h2 id="what-i-learned-h">What I learned</h2><ul><li>Most of what feels smart comes from the system around the model, not the model.</li><li>Measure before you train. A fixed exam first, opinions later.</li><li>Constraints design the product. 16 GB forced a short path: about 300 tokens instead of 20,000 for simple asks.</li><li>Trust lives in the plumbing: approvals, refusals, visible logs.</li></ul></section>
+<section class="chapter" id="next-30-60-90" aria-labelledby="next-30-60-90-h"><div class="ch-num" aria-hidden="true">08</div><h2 id="next-30-60-90-h">Next 30 / 60 / 90 days</h2><div class="tai-road"><div><b>30</b><small>days</small><p>A fixed 100-question exam.</p></div><div><b>60</b><small>days</small><p>Automatic checks on everything that comes in, and an outgoing block.</p></div><div><b>90</b><small>days</small><p>The first fine-tuned add-on, shipped only if it passes the exam.</p></div></div><p><strong>Later:</strong> reach it from anywhere through my own encrypted tunnel.</p></section>
+  </article>
+</div></section>
+<section aria-label="All work"><div class="wrap pad next-case"><a href="/work/" class="link-cta">&larr; All work</a></div></section>
+<section id="contact" class="contact fold" aria-labelledby="contact-h"><div class="wrap pad sec">
+  <div class="eyebrow">Contact</div>
+  <h2 class="big" id="contact-h">Building AI that has to be private, measurable and actually used? Let&rsquo;s talk.</h2>
+  <p class="lede">Private, on-device AI that people actually use is what I build in my own time. If you are working on something like it, I&rsquo;d like to hear about it.</p>
+  <div class="cta-row">
+    <button type="button" class="btn btn-solid" data-open="contact">Send me a message</button>
+    <button type="button" class="btn" data-open="cv">Download my CV</button>
+  </div>
+  <div class="contact-links">
+    <a href="https://www.linkedin.com/in/thetripathi-rakesh/" target="_blank" rel="noopener" data-track="social_click|engagement|LinkedIn">LinkedIn &#8599;</a>
+    <a href="mailto:rakesh@thetripathi.com" data-track="social_click|engagement|Email">rakesh@thetripathi.com</a>
+    <span style="color:var(--muted);padding:8px 0">Delhi NCR, India</span>
+  </div>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap pad">
+  <span>&copy; <span data-year>2026</span> Rakesh Kumar Tripathi</span>
+  <span><a href="https://www.linkedin.com/in/thetripathi-rakesh/" target="_blank" rel="noopener" data-track="social_click|engagement|LinkedIn">LinkedIn</a> &nbsp;·&nbsp; <a href="mailto:rakesh@thetripathi.com" data-track="social_click|engagement|Email">rakesh@thetripathi.com</a></span>
+</div></footer>
+<script src="/assets/js/site.js?v=5" defer></script>
+<div class="tai-lb" id="tai-lb" role="dialog" aria-modal="true" aria-label="Enlarged screenshot" hidden><button type="button" id="tai-lb-x">Close &times;</button><p id="tai-lb-cap"></p></div>
+<script>
+(function () {
+  var doc = document;
+  /* Stage cards: one tab at a time, arrow keys move between them. */
+  var tabs = [].slice.call(doc.querySelectorAll('.tai-stage'));
+  function pick(t, focus) {
+    for (var i = 0; i < tabs.length; i++) {
+      var on = tabs[i] === t, p = doc.getElementById(tabs[i].getAttribute('aria-controls'));
+      tabs[i].setAttribute('aria-selected', on ? 'true' : 'false'); tabs[i].tabIndex = on ? 0 : -1; p.hidden = !on;
+    }
+    if (focus) t.focus();
+  }
+  for (var i = 0; i < tabs.length; i++) {
+    tabs[i].addEventListener('click', function () { pick(this, false); });
+    tabs[i].addEventListener('keydown', function (e) {
+      var n = tabs.indexOf(this), k = e.key;
+      if (k === 'ArrowRight' || k === 'ArrowDown') n = (n + 1) % tabs.length;
+      else if (k === 'ArrowLeft' || k === 'ArrowUp') n = (n - 1 + tabs.length) % tabs.length;
+      else if (k === 'Home') n = 0; else if (k === 'End') n = tabs.length - 1; else return;
+      e.preventDefault(); pick(tabs[n], true);
+    });
+  }
+  if (tabs.length) pick(tabs[0], false);
+  /* Recruiter / PM / Engineer switch: changes the wording of every stage. */
+  var modes = [].slice.call(doc.querySelectorAll('.tai-mode button'));
+  for (var j = 0; j < modes.length; j++) modes[j].addEventListener('click', function () {
+    var m = this.getAttribute('data-mode');
+    for (var a = 0; a < modes.length; a++) modes[a].setAttribute('aria-pressed', modes[a] === this ? 'true' : 'false');
+    var ps = doc.querySelectorAll('.tai-panel p[data-pm]');
+    for (var b = 0; b < ps.length; b++) ps[b].innerHTML = ps[b].getAttribute('data-' + m);
+  });
+  /* Screenshots: click to enlarge, Esc or Close shuts it, focus goes back to the picture. */
+  var lb = doc.getElementById('tai-lb'), img = null, cap = doc.getElementById('tai-lb-cap'), x = doc.getElementById('tai-lb-x'), back = null;
+  function shut() { if (lb.hidden) return; lb.hidden = true; if (img) { img.remove(); img = null; } doc.body.style.overflow = ''; if (back) back.focus(); }
+  doc.addEventListener('click', function (e) {
+    var z = e.target.closest('.tai-zoom');
+    if (z) { back = z; img = doc.createElement('img'); lb.insertBefore(img, cap); img.src = z.getAttribute('data-full'); img.alt = z.querySelector('img').alt; cap.textContent = z.getAttribute('data-cap'); lb.hidden = false; doc.body.style.overflow = 'hidden'; x.focus(); return; }
+    if (e.target === lb) shut();
+  });
+  x.addEventListener('click', shut);
+  doc.addEventListener('keydown', function (e) { if (e.key === 'Escape') shut(); if (e.key === 'Tab' && !lb.hidden) { e.preventDefault(); x.focus(); } });
+})();
+</script>
+</body>
+</html>
