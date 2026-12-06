@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rakesh Tripathi · CV</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/assets/img/favicon.svg">
+<noscript><meta http-equiv="refresh" content="0; url=/Rakesh-Tripathi-Resume.pdf"></noscript>
+<style>
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; font-family: system-ui, -apple-system, sans-serif; color: #222; background: #fafafa; }
+  p { text-align: center; font-size: 16px; line-height: 1.6; }
+  a { color: inherit; }
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7L1ZDXTQH7"></script>
+<script>
+  /* Short link thetripathi.com/cv: count the open, then show the CV.
+     One CV file for the site: the form's PDF in site.js points to the same file. */
+  var CV = '/Rakesh-Tripathi-Resume.pdf';
+  var gone = false;
+  function go() { if (gone) return; gone = true; window.location.replace(CV); }
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { dataLayer.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', 'G-7L1ZDXTQH7');
+  gtag('event', 'cv_direct_open', {
+    event_category: 'engagement',
+    event_label: 'Short link /cv',
+    transport_type: 'beacon',
+    event_callback: go
+  });
+  setTimeout(go, 1200);
+</script>
+</head>
+<body>
+  <p>Opening my CV…<br><a href="/Rakesh-Tripathi-Resume.pdf">Tap here if it doesn’t open</a></p>
+</body>
+</html>
