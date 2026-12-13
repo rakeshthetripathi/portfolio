@@ -1,0 +1,47 @@
+/* The Tripathi: header logo + splash. Colors and timings are CSS variables. */
+:root{
+  --tt-splash-bg:var(--bg);    /* follows each theme's background */
+  --tt-text:#141413;
+  --tt-muted:#5E5D59;
+  --tt-serif:Georgia,"Times New Roman",Times,serif;
+  --tt-sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --tt-splash-size:200px;      /* mark size on the splash */
+}
+/* ---------- header lockup ---------- */
+.tt-logo{display:inline-flex;align-items:center;gap:11px;color:inherit;text-decoration:none}
+.tt-logo svg{width:36px;height:36px;flex:none}
+.tt-logo-text{display:flex;flex-direction:column;gap:1px;line-height:1}
+.tt-logo-the{font-family:var(--tt-sans);font-size:9px;font-weight:600;letter-spacing:.32em;opacity:.7}
+.tt-logo-name{font-family:var(--tt-serif);font-size:26px}
+@media (max-width:640px){.tt-logo svg{width:28px;height:28px}.tt-logo-name{font-size:22px}}
+
+/* ---------- splash overlay ---------- */
+.tt-splash{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;
+  background:var(--tt-splash-bg);color:var(--tt-text);cursor:pointer;transition:background-color .45s ease}
+.tt-splash-mark{width:var(--tt-splash-size);height:var(--tt-splash-size);transition:transform .6s cubic-bezier(.7,0,.2,1)}
+.tt-splash-mark svg{width:100%;height:100%;overflow:visible}
+.tt-splash-name{display:flex;flex-direction:column;align-items:center;gap:6px;opacity:0;transform:translateY(8px);transition:opacity .3s ease,transform .3s ease}
+.tt-splash-name .tt-the{font-family:var(--tt-sans);font-size:13px;font-weight:600;letter-spacing:.36em;color:var(--tt-muted)}
+.tt-splash-name .tt-name{font-family:var(--tt-serif);font-size:48px;line-height:1}
+.tt-turn{transform-box:view-box;transform-origin:100px 100px}
+.tt-pc{stroke-dasharray:100;stroke-dashoffset:100}
+/* phases set by splash.js */
+.tt-splash.is-drawing .tt-pc{animation:tt-draw .9s cubic-bezier(.65,0,.35,1) forwards}
+.tt-splash.is-drawing .tt-turn{animation:tt-turn .45s cubic-bezier(.6,0,.2,1) 1s forwards}
+.tt-splash.is-named .tt-splash-name{opacity:1;transform:none}
+.tt-splash.is-flying{background-color:transparent;pointer-events:none}
+.tt-splash.is-flying .tt-splash-name{opacity:0}
+.tt-k1{animation-delay:.05s!important}.tt-k2{animation-delay:.1s!important}.tt-k3{animation-delay:.15s!important}
+.tt-k4{animation-delay:.2s!important}.tt-k5{animation-delay:.25s!important}.tt-k6{animation-delay:.3s!important}.tt-k7{animation-delay:.35s!important}
+@keyframes tt-draw{to{stroke-dashoffset:0}}
+@keyframes tt-turn{to{transform:rotate(90deg)}}
+/* page reveal after the splash */
+html.tt-splash-active [data-tt-reveal]{opacity:0;transform:translateY(14px)}
+[data-tt-reveal]{transition:opacity .5s ease,transform .5s ease}
+html.tt-splash-active .tt-logo{opacity:0}
+.tt-logo{transition:opacity .2s ease}
+@media (prefers-reduced-motion:reduce){.tt-splash{display:none!important}}
+
+/* site wiring */
+.tt-logo{color:var(--ink)}
+.tt-skip .tt-splash{display:none!important}
