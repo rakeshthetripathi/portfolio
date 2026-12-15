@@ -24,7 +24,13 @@ Also known as: Rakesh Tripathi, RKT, thetripathi.
 
 - [Redcliffe Labs: AI-powered diagnostics](https://thetripathi.com/work/redcliffe/): AI report summaries and recommendations (+30% test bookings), booking and payment flows, CRM, telephony (Exotel, Ozonetel), an in-house ATS and HRMS, in-app chat for VIP users (−35% support calls).
 - [Lenskart: Tele-Optometrist](https://thetripathi.com/work/lenskart/): video eye consultations (78% fewer prescription errors, 95% accuracy), the Eye Power Bank app (75% adoption in 3 months), a store-locator and appointment rebuild (15K to 47K online appointments a month).
-- [Youth4work: assessments and EdTech](https://thetripathi.com/work/youth4work/): an online assessment platform for 300+ corporate clients (10,000+ candidates a month), candidate matching and ranking, ATS/HRMS integrations, an EdTech platform for 500+ educators.
+- [Youth4work: six products, one talent platform](https://thetripathi.com/work/youth4work/): founding-team case study, 2012 – 2021. One talent data core behind six products, scaled to 2.9M+ users, 14,000+ employers posting 56,000+ jobs, 21,600+ institute profiles and 35M+ test attempts.
+  - [Student Freelance Marketplace](https://thetripathi.com/work/youth4work/marketplace/): escrow-backed student gigs; every winning student got paid.
+  - [Careers + yRank](https://thetripathi.com/work/youth4work/careers-yrank/): talent profiles and a verified skill score instead of resumes.
+  - [Prep Tests](https://thetripathi.com/work/youth4work/prep-tests/): practice tests for 550+ exams.
+  - [Assessment + ATS](https://thetripathi.com/work/youth4work/assessment-ats/): custom assessments plus an applicant tracking system for corporate hiring.
+  - [Institutes Portal](https://thetripathi.com/work/youth4work/institutes/): storefront and LMS for institutes and tutors.
+  - [Education Leads](https://thetripathi.com/work/youth4work/education/): skill-matched admission leads for colleges.
 - [JAGbros Consultants: where it began](https://thetripathi.com/work/jagbros/): product design, user flows and visual hierarchy for client products.
 
 ## Hands-on work (FDE, Aug 2026 – now)
